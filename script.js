@@ -18,6 +18,7 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
     }
     else if (event.target.classList.contains("numero") && calculado === true && operacao === null) 
     {
+    else if (event.target.classList.contains("numero") && calculado === true && operacao === null) {
         limpar()
         number1 = event.target.textContent;
         ver.textContent = "Resultado: " + number1;
@@ -29,15 +30,22 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
         operacao = event.target.textContent; //mesma coisa só que para a operação
         console.log("Operação selecionada: ", operacao);
         ver.textContent = "Resultado: " + number1 + " " + operacao;
+        ver.textContent = operacao === "%"
+            ? "Resultado: " + number1 + "% de "
+            : "Resultado: " + number1 + " " + operacao;
     }
     else if (event.target.classList.contains("opera") && calculado === true && operacao === null) 
     {
+    else if (event.target.classList.contains("opera") && calculado === true && operacao === null) {
         number1 = resultado
         number2 = ""
         resultado = 0
         operacao = event.target.textContent;
         ver.textContent = "Resultado: " + number1 + " " + operacao;
         console.log("Operação selecionada: ", operacao);
+        ver.textContent = operacao === "%"
+            ? "Resultado: " + number1 + "% de "
+            : "Resultado: " + number1 + " " + operacao
         calculado = false
     }
     if (event.target.classList.contains("numero") && operacao !== null && calculado === false)
@@ -46,32 +54,74 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
         number2 += event.target.textContent;
         console.log("Segundo número:" + number2);
         ver.textContent = "Resultado: " + number1 + " " + operacao + " " + number2
+        ver.textContent = operacao === "%"
+            ? "Resultado: " + number1 + "% de " + number2
+            : "Resultado: " + number1 + " " + operacao + " " + number2
+        console.log(number2)
+    }
+    if (event.target.classList.contains("virg") && operacao === null && calculado === false && !number1.includes(".")) {
+        number1 = number1 === "" ? "0." : number1 + ".";
+        ver.textContent = "Resultado: " + number1.replace(".", ",");
+    }
+    else if (event.target.classList.contains("virg") && operacao !== null && calculado === false && !number2.includes(".")) {
+        number2 = number2 === "" ? "0." : number2 + ".";
+        ver.textContent = "Resultado: " + number1.replace(".", ",") + " " + operacao + " " + number2.replace(".", ",");
     }
     //se contém
     if (event.target.classList.contains("calc")) {
         calcular()//solicita o cálculo
         console.log("Resultado: ", resultado)
     }
+    if (event.target.classList.contains("back")) {
+        if (number2 !== "") {
+            number2 = number2.slice(0, -1);
+        }
+        else if (operacao !== null) {
+            operacao = null;
+        }
+        else if (calculado === true) {
+            let resul = String(resultado);
+            resul = resul.slice(0, -1);
+            resultado = resul === "" || resul === "-" ? 0 : Number(resul);
+        }
+        else if (number1 !== "") {
+            number1 = number1.slice(0, -1);
+        }
+        ver.textContent = calculado
+            ? "Resultado: " + resultado
+            : operacao === "%"
+                ? "Resultado: " + number1 + "% de " + number2
+                : "Resultado: " + number1 + " " + (operacao || "") + " " + number2;
+    }
     else if (event.target.classList.contains("opera") && calculado === false && number2 !== "")
     //Para calcular automatico ao clicar numa operação com 2 números já selecionados, continua do resultado
     {
         calcular()
+        if (calcular() === false) {
+            return;
+        }
         operacao = event.target.textContent
         number1 = resultado
         ver.textContent = "Resultado: " + number1 + " " + operacao
+        ver.textContent = operacao === "%"
+            ? "Resultado: " + number1 + "% de "
+            : "Resultado: " + number1 + " " + operacao
         calculado = false
         console.log("Operação selecionada: ", operacao);
     }
     if (event.target.classList.contains("clear")) 
     {
+    if (event.target.classList.contains("clear")) {
         limpar()
         //solicita a função "limpar"
     }
 });
 function calcular() 
 {
+function calcular() {
     if (number1 === "" || number2 === "") {
         return//Retornar até digitar os 2 números
+        return false//Retornar até digitar os 2 números
     }
     let num1 = Number(number1);//para alterar de String para número
     let num2 = Number(number2);
@@ -90,18 +140,25 @@ function calcular()
             limpar()
             ver.textContent = "Resultado: Não é possível dividir por 0";
             return
+            return false;
         }
         resultado = num1 / num2;//resultado da divisão
     }
     resultado = Number(resultado.toFixed(2));
+    else if (operacao === "%") {
+        resultado = num1 / 100 * num2
+    }
     console.log("Resultado:", resultado);//para consultar no log o resultado
     ver.textContent = "Resultado: " + resultado;
+    ver.textContent = "Resultado: " + resultado.toFixed(3);
     calculado = true
     operacao = null
     number2 = ""
+    return true;
 }
 function limpar() 
 {
+function limpar() {
     number1 = "";
     number2 = "";
     operacao = null;
