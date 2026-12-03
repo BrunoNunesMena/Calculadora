@@ -16,8 +16,6 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
         console.log("Número selecionado: " + number1);//apenas pra verificar no log
         ver.textContent = "Resultado: " + number1;//para tornar visível na tela puxou a const(ver) que já informaque tá puxando o conteúdo do h2 "resultado"
     }
-    else if (event.target.classList.contains("numero") && calculado === true && operacao === null) 
-    {
     else if (event.target.classList.contains("numero") && calculado === true && operacao === null) {
         limpar()
         number1 = event.target.textContent;
@@ -29,21 +27,15 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
     {
         operacao = event.target.textContent; //mesma coisa só que para a operação
         console.log("Operação selecionada: ", operacao);
-        ver.textContent = "Resultado: " + number1 + " " + operacao;
         ver.textContent = operacao === "%"
             ? "Resultado: " + number1 + "% de "
             : "Resultado: " + number1 + " " + operacao;
     }
-    else if (event.target.classList.contains("opera") && calculado === true && operacao === null) 
-    {
     else if (event.target.classList.contains("opera") && calculado === true && operacao === null) {
-        number1 = resultado
         number1 = String(resultado);
         number2 = ""
         resultado = 0
         operacao = event.target.textContent;
-        ver.textContent = "Resultado: " + number1 + " " + operacao;
-        console.log("Operação selecionada: ", operacao);
         ver.textContent = operacao === "%"
             ? "Resultado: " + number1 + "% de "
             : "Resultado: " + number1 + " " + operacao
@@ -53,8 +45,6 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
     //se a operação for diferente de "null" e for da class que contém "numero" então
     {
         number2 += event.target.textContent;
-        console.log("Segundo número:" + number2);
-        ver.textContent = "Resultado: " + number1 + " " + operacao + " " + number2
         ver.textContent = operacao === "%"
             ? "Resultado: " + number1 + "% de " + number2
             : "Resultado: " + number1 + " " + operacao + " " + number2
@@ -62,12 +52,10 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
     }
     if (event.target.classList.contains("virg") && operacao === null && calculado === false && !number1.includes(".")) {
         number1 = number1 === "" ? "0." : number1 + ".";
-        ver.textContent = "Resultado: " + number1.replace(".", ",");
         ver.textContent = "Resultado: " + number1;
     }
     else if (event.target.classList.contains("virg") && operacao !== null && calculado === false && !number2.includes(".")) {
         number2 = number2 === "" ? "0." : number2 + ".";
-        ver.textContent = "Resultado: " + number1.replace(".", ",") + " " + operacao + " " + number2.replace(".", ",");
         ver.textContent = "Resultado: " + number1 + " " + operacao + " " + number2;
     }
     //se contém
@@ -91,7 +79,6 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
             number1 = number1.slice(0, -1);
         }
         ver.textContent = calculado
-            ? "Resultado: " + resultado
             ? "Resultado: " + formatNum(resultado)
             : operacao === "%"
                 ? "Resultado: " + number1 + "% de " + number2
@@ -100,13 +87,10 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
     else if (event.target.classList.contains("opera") && calculado === false && number2 !== "")
     //Para calcular automatico ao clicar numa operação com 2 números já selecionados, continua do resultado
     {
-        calcular()
         if (calcular() === false) {
             return;
         }
         operacao = event.target.textContent
-        number1 = resultado
-        ver.textContent = "Resultado: " + number1 + " " + operacao
         number1 = String(resultado);
         ver.textContent = operacao === "%"
             ? "Resultado: " + number1 + "% de "
@@ -114,18 +98,13 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
         calculado = false
         console.log("Operação selecionada: ", operacao);
     }
-    if (event.target.classList.contains("clear")) 
-    {
     if (event.target.classList.contains("clear")) {
         limpar()
         //solicita a função "limpar"
     }
 });
-function calcular() 
-{
 function calcular() {
     if (number1 === "" || number2 === "") {
-        return//Retornar até digitar os 2 números
         return false//Retornar até digitar os 2 números
     }
     let num1 = Number(number1);//para alterar de String para número
@@ -141,29 +120,22 @@ function calcular() {
     }
     else if (operacao === "/") {//divisão nesse
         if (num2 === 0) {
-            console.log("Não é possível dividir por 0");
             limpar()
             ver.textContent = "Resultado: Não é possível dividir por 0";
-            return
             return false;
         }
         resultado = num1 / num2;//resultado da divisão
     }
-    resultado = Number(resultado.toFixed(2));
     else if (operacao === "%") {
         resultado = num1 / 100 * num2
     }
     console.log("Resultado:", resultado);//para consultar no log o resultado
-    ver.textContent = "Resultado: " + resultado;
-    ver.textContent = "Resultado: " + resultado.toFixed(3);
     ver.textContent = "Resultado: " + formatNum(resultado);
     calculado = true
     operacao = null
     number2 = ""
     return true;
 }
-function limpar() 
-{
 function limpar() {
     number1 = "";
     number2 = "";
