@@ -38,6 +38,7 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
     {
     else if (event.target.classList.contains("opera") && calculado === true && operacao === null) {
         number1 = resultado
+        number1 = String(resultado);
         number2 = ""
         resultado = 0
         operacao = event.target.textContent;
@@ -62,10 +63,12 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
     if (event.target.classList.contains("virg") && operacao === null && calculado === false && !number1.includes(".")) {
         number1 = number1 === "" ? "0." : number1 + ".";
         ver.textContent = "Resultado: " + number1.replace(".", ",");
+        ver.textContent = "Resultado: " + number1;
     }
     else if (event.target.classList.contains("virg") && operacao !== null && calculado === false && !number2.includes(".")) {
         number2 = number2 === "" ? "0." : number2 + ".";
         ver.textContent = "Resultado: " + number1.replace(".", ",") + " " + operacao + " " + number2.replace(".", ",");
+        ver.textContent = "Resultado: " + number1 + " " + operacao + " " + number2;
     }
     //se contém
     if (event.target.classList.contains("calc")) {
@@ -89,6 +92,7 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
         }
         ver.textContent = calculado
             ? "Resultado: " + resultado
+            ? "Resultado: " + formatNum(resultado)
             : operacao === "%"
                 ? "Resultado: " + number1 + "% de " + number2
                 : "Resultado: " + number1 + " " + (operacao || "") + " " + number2;
@@ -103,6 +107,7 @@ tecla.addEventListener("click", (event) => //verifica se clicou em uma tecla, te
         operacao = event.target.textContent
         number1 = resultado
         ver.textContent = "Resultado: " + number1 + " " + operacao
+        number1 = String(resultado);
         ver.textContent = operacao === "%"
             ? "Resultado: " + number1 + "% de "
             : "Resultado: " + number1 + " " + operacao
@@ -151,6 +156,7 @@ function calcular() {
     console.log("Resultado:", resultado);//para consultar no log o resultado
     ver.textContent = "Resultado: " + resultado;
     ver.textContent = "Resultado: " + resultado.toFixed(3);
+    ver.textContent = "Resultado: " + formatNum(resultado);
     calculado = true
     operacao = null
     number2 = ""
@@ -166,4 +172,9 @@ function limpar() {
     ver.textContent = "Resultado: ";
     console.log("Calculadora limpa!");
     calculado = false
+}
+function formatNum(numero) {
+    return new Intl.NumberFormat("pt-BR", {
+        maximumFractionDigits: 3
+    }).format(numero);
 }
